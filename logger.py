@@ -121,7 +121,8 @@ class SQLite3Logger(AbstractLogger):
         is_exist = os.path.exists(f"{config.RESULT_DIR}/results.db")
         if reset and is_exist:
             os.remove(f"{config.RESULT_DIR}/results.db")
-        self.db = sqlite3.connect(f"{config.RESULT_DIR}/results.db")
+        # Increase the default timeout (5.0s) to 30.0s to reduce "database is locked" errors
+        self.db = sqlite3.connect(f"{config.RESULT_DIR}/results.db", timeout=30.0)
         self.cursor = self.db.cursor()
         if reset or not is_exist:
             self.cursor.execute(
